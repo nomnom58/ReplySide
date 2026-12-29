@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ReplySide" />
+  <meta name="theme-color" content="#0F1419" />
+  <title>ReplySide Mobile</title>
+  <link rel="apple-touch-icon" href="icons/icon128.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-root: #0F1419;
+      --bg-surface: #161E26;
+      --bg-elevated: #1B2530;
+      --border-subtle: #283442;
+      --border-accent: #1d9bf0;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #78889B;
+      --accent: #1d9bf0;
+      --accent-hover: #1a8cd8;
+      --success: #00ba7c;
+      --danger: #f4212e;
+      --radius-card: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      background: var(--bg-root);
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.45;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      background: rgba(15, 20, 25, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(29, 155, 240, 0.14);
+      color: #66c4ff;
+      border: 1px solid rgba(29, 155, 240, 0.36);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn.missing-key {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    .content {
+      flex: 1;
+      padding: 14px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .composer {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-box {
+      width: 100%;
+      min-height: 92px;
+      max-height: 200px;
+      resize: vertical;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: var(--bg-root);
+      color: var(--text-primary);
+      padding: 11px 12px;
+      font-size: 15px;
+      line-height: 1.45;
+      outline: none;
+    }
+
+    .input-box:focus {
+      border-color: var(--accent);
+    }
+
+    .input-box::placeholder {
+      color: var(--text-muted);
+    }
+
+    .composer-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      height: 44px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:active {
+      background: var(--accent-hover);
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .status {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status.error {
+      border-color: rgba(244, 33, 46, 0.45);
+      background: rgba(244, 33, 46, 0.1);
+      color: #fda4af;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid rgba(148, 163, 184, 0.3);
+      border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .post-preview {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 11px 13px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .post-preview-author {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .post-preview-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: pre-wrap;
+    }
+
+    .results {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reply-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reply-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .angle-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #66c4ff;
+      background: rgba(29, 155, 240, 0.12);
+      border: 1px solid rgba(29, 155, 240, 0.3);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .reply-text {
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .btn-copy {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(29, 155, 240, 0.45);
+      background: rgba(29, 155, 240, 0.14);
+      color: #66c4ff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-copy.copied {
+      border-color: rgba(0, 186, 124, 0.55);
+      background: rgba(0, 186, 124, 0.18);
+      color: #34d399;
+    }
+
+    .btn-reroll-all {
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      padding: 28px 16px;
+      line-height: 1.55;
+    }
+
+    .empty strong {
+      color: var(--text-secondary);
+    }
+
+    .model-foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .api-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-root);
+      color: var(--text-primary);
+      padding: 0 12px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .api-input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-save {
+      height: 44px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-title">ReplySide</span>
+        <span class="badge">X Mobile</span>
+      </div>
+      <button id="btnOpenSettings" class="icon-btn" type="button" aria-label="Cài đặt API Key" title="Cài đặt Gemini API Key">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </button>
+    </header>
+
+    <main class="content">
+      <section class="composer">
+        <textarea
+          id="inputSource"
+          class="input-box"
+          placeholder="Dán link bài X (x.com/...) hoặc copy nội dung bài viết vào đây..."
+          spellcheck="false"
+        ></textarea>
+        <div class="composer-actions">
+          <button id="btnClear" class="btn-ghost" type="button">Xóa</button>
+          <button id="btnGenerate" class="btn-primary" type="button">
+            Tạo 4 gợi ý
+          </button>
+        </div>
+      </section>
+
+      <div id="statusBar" class="status hidden">
+        <span id="statusSpinner" class="spinner hidden"></span>
+        <span id="statusText"></span>
+      </div>
+
+      <section id="postPreview" class="post-preview hidden">
+        <div id="previewAuthor" class="post-preview-author"></div>
+        <div id="previewText" class="post-preview-text"></div>
+      </section>
+
+      <section id="results" class="results"></section>
+
+      <button id="btnRerollAll" class="btn-reroll-all hidden" type="button">
+        ↻ Tạo bộ 4 câu khác
+      </button>
+
+      <div id="modelFoot" class="model-foot hidden"></div>
+
+      <div id="emptyHint" class="empty">
+        Mẹo: trên Safari bấm <strong>Share → Thêm vào Màn hình chính</strong> để dùng như app riêng.<br />
+        Key chỉ lưu trên máy của bạn (<code>localStorage</code>), không gửi đi đâu ngoài Gemini API.
+      </div>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="settingsTitle" class="modal-title">Gemini API Key</h2>
+        <button id="btnCloseModal" class="icon-btn" type="button" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="modal-desc">
+        Dán API Key từ Google AI Studio (AIza...). Key chỉ được lưu trực tiếp trong trình duyệt điện thoại của bạn.
+      </p>
+      <input
+        id="inputApiKey"
+        class="api-input"
+        type="password"
+        placeholder="AIza..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="btnSaveKey" class="btn-save" type="button">Lưu</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'replyside_gemini_api_key';
+      const MODEL_CACHE_TTL_MS = 30 * 60 * 1000;
+
+      const FALLBACK_MODELS = [
+        'gemini-2.5-flash-lite',
+        'gemini-2.0-flash-lite',
+        'gemini-flash-lite-latest',
+        'gemini-2.5-flash',
+        'gemini-2.0-flash',
+        'gemini-flash-latest',
+        'gemma-3-27b-it',
+        'gemma-3-12b-it',
+        'gemini-2.5-pro',
+        'gemini-pro-latest'
+      ];
+
+      const EXCLUDED_MODEL_PATTERN =
+        /tts|image|imagen|audio|live|embedding|aqa|veo|robotics|computer-use|learnlm|vision|bison|gecko/i;
+
+      const ANGLES = [
+        {
+          id: 'A',
+          label: 'Angle A · Đùa nhẹ',
+          instruction:
+            'Angle A (Playful dry wit / Đùa nhẹ): Zoom in on ONE minor funny, ironic, or relatable side detail from the post. Keep it dry and effortless, not try-hard.'
+        },
+        {
+          id: 'B',
+          label: 'Angle B · Thực tế nghề',
+          instruction:
+            'Angle B (Practical craft trade-off / Thực tế nghề): Point out ONE real-world production trade-off when building/shipping this (e.g. slick motion vs GPU/mobile lag, battery hit, maintenance pain, tricky edge case).'
+        },
+        {
+          id: 'C',
+          label: 'Angle C · Đồng tình cụt lủn',
+          instruction:
+            'Angle C (Blunt micro-agreement / Đồng tình cụt lủn): Validate ONE specific small point from the post and stop immediately. Do not explain or elaborate.'
+        },
+        {
+          id: 'D',
+          label: 'Angle D · Hỏi kỹ thuật thẳng',
+          instruction:
+            'Angle D (Direct technical question / Hỏi kỹ thuật thẳng): Ask strictly ONE concrete technical question about a parameter, easing curve, library, layout trick, or implementation detail. Zero small talk or praise before the question.'
+        }
+      ];
+
+      const FORBIDDEN_PATTERNS = [
+        /\bgoodmotion\b/gi,
+        /\bgreat post\b/gi,
+        /\bawesome\b/gi,
+        /\blove this\b/gi,
+        /\btotally agree\b/gi,
+        /\bcurated list\b/gi,
+        /\bgame changer\b/gi,
+        /\bspot on\b/gi,
+        /\bso true\b/gi,
+        /\bnice work\b/gi,
+        /\bhowever\b/gi,
+        /\badditionally\b/gi,
+        /\bactually\b/gi,
+        /\bdefinitely\b/gi,
+        /\bfurthermore\b/gi,
+        /\bmoreover\b/gi
+      ];
+
+      const VI_DIACRITIC_REGEX =
+        /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+
+      const modelCache = new Map();
+      let lastPostText = '';
+      let lastReplies = [];
+      let isBusy = false;
+
+      // DOM
+      const btnOpenSettings = document.getElementById('btnOpenSettings');
+      const settingsModal = document.getElementById('settingsModal');
+      const btnCloseModal = document.getElementById('btnCloseModal');
+      const inputApiKey = document.getElementById('inputApiKey');
+      const btnSaveKey = document.getElementById('btnSaveKey');
+
+      const inputSource = document.getElementById('inputSource');
+      const btnClear = document.getElementById('btnClear');
+      const btnGenerate = document.getElementById('btnGenerate');
+      const btnRerollAll = document.getElementById('btnRerollAll');
+
+      const statusBar = document.getElementById('statusBar');
+      const statusSpinner = document.getElementById('statusSpinner');
+      const statusText = document.getElementById('statusText');
+
+      const postPreview = document.getElementById('postPreview');
+      const previewAuthor = document.getElementById('previewAuthor');
+      const previewText = document.getElementById('previewText');
+
+      const resultsEl = document.getElementById('results');
+      const modelFoot = document.getElementById('modelFoot');
+      const emptyHint = document.getElementById('emptyHint');
+
+      function getApiKey() {
+        return (localStorage.getItem(STORAGE_KEY) || '').trim();
+      }
+
+      function updateKeyIcon() {
+        btnOpenSettings.classList.toggle('missing-key', !getApiKey());
+      }
+
+      function setStatus(msg, { loading = false, error = false, hidden = false } = {}) {
+        if (hidden || !msg) {
+          statusBar.classList.add('hidden');
+          return;
+        }
+        statusBar.classList.remove('hidden');
+        statusBar.classList.toggle('error', Boolean(error));
+        statusSpinner.classList.toggle('hidden', !loading);
+        statusText.textContent = msg;
+      }
+
+      function openModal() {
+        inputApiKey.value = getApiKey();
+        settingsModal.classList.remove('hidden');
+        setTimeout(() => inputApiKey.focus(), 40);
+      }
+
+      function closeModal() {
+        settingsModal.classList.add('hidden');
+      }
+
+      function parseXStatusUrl(raw) {
+        const trimmed = (raw || '').trim();
+        const match = trimmed.match(/https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)\/status\/(\d+)/i);
+        if (!match) return null;
+        return { username: match[1], statusId: match[2], url: match[0] };
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function fetchTweetText(parsed) {
+        const endpoint = `https://api.fxtwitter.com/${encodeURIComponent(parsed.username)}/status/${encodeURIComponent(parsed.statusId)}`;
+        const resp = await fetchWithTimeout(endpoint, { method: 'GET' }, 9000);
+        if (!resp.ok) {
+          throw new Error(`Không lấy được nội dung bài X (HTTP ${resp.status}). Bạn copy chữ bài viết dán trực tiếp vào ô trên nhé.`);
+        }
+        const data = await resp.json();
+        const tweet = data && data.tweet;
+        if (!tweet || !tweet.text) {
+          throw new Error('Không đọc được nội dung bài X. Bạn copy chữ bài viết dán trực tiếp nhé.');
+        }
+        const author = tweet.author && tweet.author.screen_name ? `@${tweet.author.screen_name}` : `@${parsed.username}`;
+        return {
+          author,
+          text: String(tweet.text).trim()
+        };
+      }
+
+      function extractGeminiVersion(name) {
+        const match = name.match(/^gemini-(\d+(?:\.\d+)?)/i);
+        return match ? parseFloat(match[1]) : 0;
+      }
+
+      function sortAndTrimGeminiTier(names, latestAlias, maxStable = 3, maxPreview = 1) {
+        const uniqueSet = new Set(names);
+        const filtered = [...uniqueSet].filter((name) => {
+          if (/-\d{3}$/.test(name)) {
+            const canonical = name.replace(/-\d{3}$/, '');
+            if (uniqueSet.has(canonical)) return false;
+          }
+          return true;
+        });
+        const hasLatest = latestAlias && filtered.includes(latestAlias);
+        const versioned = filtered.filter((n) => n !== latestAlias);
+        const cmp = (a, b) => {
+          const a8b = /-8b\b/i.test(a) ? 1 : 0;
+          const b8b = /-8b\b/i.test(b) ? 1 : 0;
+          if (a8b !== b8b) return a8b - b8b;
+          const vDiff = extractGeminiVersion(b) - extractGeminiVersion(a);
+          if (vDiff !== 0) return vDiff;
+          const aSnap = /-\d{3}$|-\d{2}-\d{2}$/.test(a) ? 1 : 0;
+          const bSnap = /-\d{3}$|-\d{2}-\d{2}$/.test(b) ? 1 : 0;
+          if (aSnap !== bSnap) return aSnap - bSnap;
+          return a.localeCompare(b);
+        };
+        const stable = versioned.filter((n) => !/preview|exp/i.test(n)).sort(cmp).slice(0, maxStable);
+        const preview = versioned.filter((n) => /preview|exp/i.test(n)).sort(cmp).slice(0, maxPreview);
+        const result = [...stable, ...preview];
+        if (hasLatest) result.push(latestAlias);
+        return result;
+      }
+
+      function rankDiscoveredModels(rawModels) {
+        const t1 = [], t2 = [], t3 = new Set(), t4 = [];
+        for (const m of rawModels) {
+          if (!m || !Array.isArray(m.supportedGenerationMethods)) continue;
+          if (!m.supportedGenerationMethods.includes('generateContent')) continue;
+          const name = String(m.name || '').replace(/^models\//i, '').trim().toLowerCase();
+          if (!name || EXCLUDED_MODEL_PATTERN.test(name)) continue;
+          if (/^gemini-1\.0/i.test(name) || name === 'gemini-pro') continue;
+          if (/^gemini-.*flash-lite/i.test(name)) t1.push(name);
+          else if (/^gemini-.*flash/i.test(name)) t2.push(name);
+          else if (/^gemma-3-(27b|12b)-it$/i.test(name)) t3.add(name);
+          else if (/^gemini-.*pro/i.test(name)) t4.push(name);
+        }
+        const combined = [
+          ...sortAndTrimGeminiTier(t1, 'gemini-flash-lite-latest', 3, 1),
+          ...sortAndTrimGeminiTier(t2, 'gemini-flash-latest', 3, 1),
+          ...(t3.has('gemma-3-27b-it') ? ['gemma-3-27b-it'] : []),
+          ...(t3.has('gemma-3-12b-it') ? ['gemma-3-12b-it'] : []),
+          ...sortAndTrimGeminiTier(t4, 'gemini-pro-latest', 2, 1)
+        ];
+        return combined.length > 0 ? combined : [...FALLBACK_MODELS];
+      }
+
+      async function getRankedModels(apiKey) {
+        const cached = modelCache.get(apiKey);
+        if (cached && Date.now() < cached.expiresAt) return cached.models;
+        try {
+          const resp = await fetchWithTimeout(
+            `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
+            { method: 'GET' },
+            9000
+          );
+          if (!resp.ok) {
+            if (resp.status === 401 || resp.status === 403) {
+              const err = new Error('API Key không hợp lệ hoặc bị từ chối.');
+              err.fatalAuth = true;
+              throw err;
+            }
+            return [...FALLBACK_MODELS];
+          }
+          const data = await resp.json();
+          const ranked = rankDiscoveredModels(Array.isArray(data && data.models) ? data.models : []);
+          modelCache.set(apiKey, { models: ranked, expiresAt: Date.now() + MODEL_CACHE_TTL_MS });
+          return ranked;
+        } catch (err) {
+          if (err && err.fatalAuth) throw err;
+          return [...FALLBACK_MODELS];
+        }
+      }
+
+      function sanitizeReply(rawText, angleId) {
+        if (!rawText) return '';
+        let text = String(rawText).trim();
+        text = text.replace(/^["'“”‘’`]+|["'“”‘’`]+$/g, '').trim();
+        text = text.toLowerCase();
+        text = text.replace(/\s*[—–;]\s*/g, ', ');
+        text = text.replace(/https?:\/\/\S+/gi, '').replace(/@[\w.]+/g, '').replace(/#[\w]+/g, '');
+        for (const p of FORBIDDEN_PATTERNS) text = text.replace(p, '');
+        text = text.replace(/\s+,/g, ',').replace(/,{2,}/g, ',').replace(/^[,:\s]+|[,:\s]+$/g, '').replace(/\s{2,}/g, ' ').trim();
+        text = angleId === 'D' ? text.replace(/[.!]+$/g, '').trim() : text.replace(/[.!?]+$/g, '').trim();
+        const words = text.split(/\s+/).filter(Boolean);
+        if (words.length > 14) {
+          text = words.slice(0, 12).join(' ').replace(/[,:;]+$/g, '');
+          if (angleId === 'D' && !text.endsWith('?')) text += '?';
+        }
+        return text.trim();
+      }
+
+      function buildPrompt(postText, avoidReplies) {
+        const lang = VI_DIACRITIC_REGEX.test(postText) ? 'vi' : 'en';
+        const languageRule = lang === 'vi'
+          ? 'LANGUAGE: Write all 4 replies in natural casual Vietnamese phone-text matching the post language.'
+          : 'LANGUAGE: Write all 4 replies in natural casual English phone-text (use casual shorthand like "tbh", "tho", "fr" only if effortless).';
+
+        const systemInstruction = `You write ultra-short, human-sounding phone-text replies for a product designer / motion & UI engineer browsing X (Twitter) (building GoodMotion, NEVER mention GoodMotion or promote anything).
+
+Write 4 DISTINCT reply options for the given X post — strictly ONE for each Angle (A, B, C, D):
+- A: ${ANGLES[0].instruction}
+- B: ${ANGLES[1].instruction}
+- C: ${ANGLES[2].instruction}
+- D: ${ANGLES[3].instruction}
+
+${languageRule}
+
+STRICT NEGATIVE CONSTRAINTS FOR EVERY REPLY (CRITICAL):
+- Length: MAXIMUM 8 to 12 words total. Strictly ONE short sentence.
+- Do NOT summarize or restate the original post.
+- Phone texting style: ALL LOWERCASE letters only.
+- NO trailing period or exclamation mark. Question mark (?) is ONLY allowed for Angle D.
+- ABSOLUTELY FORBIDDEN: em-dash (—), en-dash (–), semicolon (;), hashtags (#), @mentions (@user), URLs/links, and mentioning GoodMotion.
+- ABSOLUTELY FORBIDDEN formal connectors: "however", "additionally", "actually", "definitely", "furthermore", "moreover".
+- ABSOLUTELY FORBIDDEN hollow praise/cliches: "great post", "awesome", "love this", "totally agree", "curated list", "game changer", "spot on", "so true", "nice work".
+
+STRICT OUTPUT FORMAT:
+Return ONLY a raw valid JSON array with 4 objects, NO markdown fences, NO extra text:
+[{"id":"A","reply":"..."},{"id":"B","reply":"..."},{"id":"C","reply":"..."},{"id":"D","reply":"..."}]`;
+
+        let userContent = `ORIGINAL POST (X):\n"""\n${postText}\n"""\n`;
+        if (avoidReplies && avoidReplies.length > 0) {
+          userContent += `\nAVOID THESE PREVIOUS DRAFTS (write completely fresh wording):\n${avoidReplies.map((r) => `- "${r}"`).join('\n')}\n`;
+        }
+        return { systemInstruction, userContent };
+      }
+
+      function parseJsonReplies(raw) {
+        const cleaned = String(raw || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        const candidates = [cleaned];
+        const s = cleaned.indexOf('[');
+        const e = cleaned.lastIndexOf(']');
+        if (s !== -1 && e > s) {
+          const slice = cleaned.slice(s, e + 1);
+          candidates.push(slice, slice.replace(/,\s*([\]}])/g, '$1'));
+        }
+        for (const c of candidates) {
+          try {
+            const parsed = JSON.parse(c);
+            if (!Array.isArray(parsed)) continue;
+            const out = [];
+            for (const angle of ANGLES) {
+              const found = parsed.find((x) => x && String(x.id).toUpperCase() === angle.id && typeof x.reply === 'string');
+              if (found) {
+                const reply = sanitizeReply(found.reply, angle.id);
+                if (reply) out.push({ id: angle.id, label: angle.label, reply });
+              }
+            }
+            if (out.length >= 2) return out;
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      async function generateFourReplies(apiKey, postText, avoidReplies = []) {
+        const ranked = (await getRankedModels(apiKey)).slice(0, 6);
+        const { systemInstruction, userContent } = buildPrompt(postText, avoidReplies);
+        let lastError = null;
+
+        for (const model of ranked) {
+          const isGemma = /^gemma-/i.test(model);
+          const payload = isGemma
+            ? {
+                contents: [{ role: 'user', parts: [{ text: `${systemInstruction}\n\n---\n\n${userContent}` }] }],
+                generationConfig: { temperature: 0.92, topP: 0.95, maxOutputTokens: 512 }
+              }
+            : {
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                contents: [{ role: 'user', parts: [{ text: userContent }] }],
+                generationConfig: {
+                  temperature: 0.92,
+                  topP: 0.95,
+                  maxOutputTokens: 512,
+                  responseMimeType: 'application/json',
+                  ...(/^gemini-2\.5/i.test(model) ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+                }
+              };
+
+          try {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const resp = await fetchWithTimeout(
+              endpoint,
+              { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) },
+              12000
+            );
+            if (!resp.ok) {
+              const errBody = await resp.json().catch(() => ({}));
+              const errMsg = (errBody && errBody.error && errBody.error.message) || `HTTP ${resp.status}`;
+              if (resp.status === 401 || resp.status === 403 || /API_KEY_INVALID|API key not valid/i.test(errMsg)) {
+                const err = new Error(`API Key không hợp lệ (${errMsg})`);
+                err.fatalAuth = true;
+                throw err;
+              }
+              lastError = new Error(errMsg);
+              continue;
+            }
+            const data = await resp.json();
+            const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+            if (!Array.isArray(parts)) continue;
+            const rawText = parts.filter((p) => p && !p.thought && typeof p.text === 'string').map((p) => p.text).join('\n').trim();
+            const parsed = parseJsonReplies(rawText);
+            if (parsed) return { replies: parsed, modelUsed: model };
+            lastError = new Error(`Model ${model} trả dữ liệu chưa đúng định dạng.`);
+          } catch (err) {
+            if (err && err.fatalAuth) throw err;
+            lastError = err instanceof Error ? err : new Error(String(err));
+          }
+        }
+        throw lastError || new Error('Gemini đang quá tải tạm thời. Bấm tạo lại nhé.');
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {}
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function renderReplies(replies, modelUsed) {
+        resultsEl.textContent = '';
+        replies.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'reply-card';
+
+          const top = document.createElement('div');
+          top.className = 'reply-card-top';
+
+          const tag = document.createElement('span');
+          tag.className = 'angle-tag';
+          tag.textContent = item.label;
+
+          const btnCopy = document.createElement('button');
+          btnCopy.type = 'button';
+          btnCopy.className = 'btn-copy';
+          btnCopy.textContent = 'Copy';
+          btnCopy.addEventListener('click', async () => {
+            const ok = await copyText(item.reply);
+            if (ok) {
+              btnCopy.textContent = 'Đã copy ✓';
+              btnCopy.classList.add('copied');
+              setTimeout(() => {
+                btnCopy.textContent = 'Copy';
+                btnCopy.classList.remove('copied');
+              }, 1600);
+            }
+          });
+
+          top.appendChild(tag);
+          top.appendChild(btnCopy);
+
+          const textEl = document.createElement('div');
+          textEl.className = 'reply-text';
+          textEl.textContent = item.reply;
+
+          card.appendChild(top);
+          card.appendChild(textEl);
+          resultsEl.appendChild(card);
+        });
+
+        btnRerollAll.classList.remove('hidden');
+        emptyHint.classList.add('hidden');
+        if (modelUsed) {
+          modelFoot.textContent = `Model: ${modelUsed}`;
+          modelFoot.classList.remove('hidden');
+        }
+      }
+
+      async function handleGenerate({ isReroll = false } = {}) {
+        if (isBusy) return;
+        const apiKey = getApiKey();
+        if (!apiKey) {
+          openModal();
+          setStatus('Bạn dán Gemini API Key trước nhé.', { error: true });
+          return;
+        }
+
+        let rawInput = inputSource.value.trim();
+        if (!isReroll && !rawInput && navigator.clipboard && navigator.clipboard.readText) {
+          try {
+            const clip = (await navigator.clipboard.readText() || '').trim();
+            if (clip) {
+              rawInput = clip;
+              inputSource.value = clip;
+            }
+          } catch (_) {}
+        }
+
+        if (!isReroll && !rawInput) {
+          setStatus('Hãy dán link bài X hoặc nội dung bài viết vào ô trên.', { error: true });
+          return;
+        }
+
+        isBusy = true;
+        btnGenerate.disabled = true;
+        btnRerollAll.disabled = true;
+
+        try {
+          let postText = isReroll ? lastPostText : rawInput;
+          let authorLabel = '';
+
+          if (!isReroll) {
+            const parsedUrl = parseXStatusUrl(rawInput);
+            if (parsedUrl) {
+              setStatus('Đang lấy nội dung bài X...', { loading: true });
+              const fetched = await fetchTweetText(parsedUrl);
+              postText = fetched.text;
+              authorLabel = fetched.author;
+            }
+            lastPostText = postText;
+            previewAuthor.textContent = authorLabel || 'Nội dung bài viết';
+            previewText.textContent = postText;
+            postPreview.classList.remove('hidden');
+          }
+
+          setStatus('Đang tạo 4 gợi ý...', { loading: true });
+          const avoid = isReroll ? lastReplies.map((r) => r.reply) : [];
+          const { replies, modelUsed } = await generateFourReplies(apiKey, postText, avoid);
+          lastReplies = replies;
+          renderReplies(replies, modelUsed);
+          setStatus('', { hidden: true });
+        } catch (err) {
+          setStatus(err && err.message ? err.message : 'Có lỗi xảy ra, thử lại nhé.', { error: true });
+        } finally {
+          isBusy = false;
+          btnGenerate.disabled = false;
+          btnRerollAll.disabled = false;
+        }
+      }
+
+      // Events
+      btnOpenSettings.addEventListener('click', openModal);
+      btnCloseModal.addEventListener('click', closeModal);
+      settingsModal.addEventListener('click', (e) => {
+        if (e.target === settingsModal) closeModal();
+      });
+      btnSaveKey.addEventListener('click', () => {
+        localStorage.setItem(STORAGE_KEY, inputApiKey.value.trim());
+        updateKeyIcon();
+        closeModal();
+        setStatus(getApiKey() ? 'Đã lưu API Key trên máy.' : 'Đã xóa API Key.', { hidden: false });
+        setTimeout(() => {
+          if (!isBusy) setStatus('', { hidden: true });
+        }, 1800);
+      });
+
+      btnClear.addEventListener('click', () => {
+        inputSource.value = '';
+        resultsEl.textContent = '';
+        postPreview.classList.add('hidden');
+        btnRerollAll.classList.add('hidden');
+        modelFoot.classList.add('hidden');
+        emptyHint.classList.remove('hidden');
+        setStatus('', { hidden: true });
+        lastPostText = '';
+        lastReplies = [];
+      });
+
+      btnGenerate.addEventListener('click', () => handleGenerate({ isReroll: false }));
+      btnRerollAll.addEventListener('click', () => handleGenerate({ isReroll: true }));
+
+      updateKeyIcon();
+      if (!getApiKey()) openModal();
+    })();
+  </script>
+</body>
+</html>

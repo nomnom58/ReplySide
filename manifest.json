@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
   "name": "ReplySide",
-  "version": "1.0.0",
-  "description": "Human-in-the-loop micro-batch reply assistant for X & Threads powered by Gemini Flash (BYOK).",
+  "version": "1.1.0",
+  "description": "Human-in-the-loop reply assistant for X & Threads powered by Gemini Flash (BYOK).",
   "permissions": [
     "sidePanel",
     "storage",
     "activeTab",
-    "scripting"
+    "scripting",
+    "tabs"
   ],
   "host_permissions": [
     "https://x.com/*",
@@ -47,6 +48,8 @@
         "https://*.threads.com/*"
       ],
       "js": [
+        "adapters/x-adapter.js",
+        "adapters/threads-adapter.js",
         "content.js"
       ],
       "run_at": "document_idle"
